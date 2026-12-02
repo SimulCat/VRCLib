@@ -25,8 +25,8 @@ public class InfoPanel : UdonSharpBehaviour
     int toggleCount = 0;
 
     bool hasClose = false;
-    private bool iamOwner;
-    private VRCPlayerApi player;
+
+    bool hasOpenToggle = false;
 
     [SerializeField] 
     private int activeInfoPage = -1;
@@ -116,11 +116,16 @@ public class InfoPanel : UdonSharpBehaviour
         Show = false;
     }
 
+    public void onBtnOpen()
+    {
+        if (!hasOpenToggle)
+            return;
+        Show = openToggle.isOn;
+    }
+
     public void onToggle()
     {
         int toggleIdx = -1;
-        if (!iamOwner)
-            Networking.SetOwner(player,gameObject);
         for (int i = 0; toggleIdx < 0 && i < toggles.Length; i++)
         {
             if (toggles[i] != null)
@@ -166,7 +171,9 @@ public class InfoPanel : UdonSharpBehaviour
         }
         else
         {
-            if (toggleGroup != null)
+            if (openToggle != null)
+                openToggle.SetIsOnWithoutNotify(false);
+            if (toggleGroup != null && toggleCount > 0)
                 toggleGroup.SetAllTogglesOff(false);
         }
     }
@@ -196,14 +203,15 @@ public class InfoPanel : UdonSharpBehaviour
             panelSize.y = contentPanelRect.sizeDelta.y;
     }
 #endif
-    private void UpdateOwnerShip()
-    {
-        iamOwner = Networking.IsOwner(this.gameObject);
-    }
 
-    public override void OnOwnershipTransferred(VRCPlayerApi player)
+    private void OnEnable()
     {
-        UpdateOwnerShip();
+        if (toggleGroup == null)
+            toggleGroup = gameObject.GetComponent<ToggleGroup>();
+        if (openToggle != null)
+            openToggle.SetIsOnWithoutNotify(show);
+        hasClose = closeButton != null;
+        hasOpenToggle = openToggle != null && openToggle.gameObject.activeSelf;
     }
 
     void Start()
@@ -211,16 +219,13 @@ public class InfoPanel : UdonSharpBehaviour
         toggleCount = 0;
         if (toggles != null)
             toggleCount = toggles.Length;
-        player = Networking.LocalPlayer;
-        UpdateOwnerShip();
-        if (toggleGroup == null)
-            toggleGroup = gameObject.GetComponent<ToggleGroup>();
         if (toggleGroup != null)
         {
             toggleGroup.allowSwitchOff = true;
             toggleGroup.SetAllTogglesOff(false);
         }
-        hasClose = closeButton != null && closeButton.gameObject.activeSelf;
+        hasClose = closeButton != null;
+        hasOpenToggle = openToggle != null;
         if (growShrink)
             growShrink = (shrinkSize.x * shrinkSize.y) > 0;
         UpdatePage();

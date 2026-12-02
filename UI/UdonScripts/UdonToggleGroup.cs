@@ -40,6 +40,7 @@ public class UdonToggleGroup : UdonSharpBehaviour
     /* 
     * Udon Sync Stuff
     */
+    [SerializeField]
     private bool iamOwner = false;
     public bool IsOwner
     {

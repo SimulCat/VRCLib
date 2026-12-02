@@ -58,6 +58,7 @@ MonoBehaviour:
     SerializationNodes: []
   _udonSharpBackingUdonBehaviour: {fileID: 2205653872012261555}
   probabilityCRT: {fileID: 8600000, guid: e8e7dd6a3b595d746b22a8beea84d7d4, type: 2}
+  diagramFrame: {fileID: 0}
   simSize: {x: 3.2, y: 1.6, z: 1.6}
   showProbability: 1
   probVisPercent: 20
@@ -69,26 +70,36 @@ MonoBehaviour:
   gratingOffset: 0
   slitCount: 2
   slitPitch: 45
+  slitPitchMin: 1
   slitWidth: 12
   pulseParticles: 1
   pulseWidth: 0.6
   speedRange: 10
+  worldScale: 1
   simScale: 0
+  particleSize: 1
+  maxParticleSize: 1
   displayColour: {r: 0, g: 1, b: 1, a: 1}
   maxParticleP: 10
   minParticleP: 1
   updateColour: 0
   particleP: 1
-  togPlay: {fileID: 0}
-  togPause: {fileID: 0}
-  togShowHide: {fileID: 0}
+  togPlayPauseStop: {fileID: 0}
   togProbability: {fileID: 0}
   togPulseParticles: {fileID: 0}
+  particleSizeSlider: {fileID: 0}
   probVizSlider: {fileID: 0}
   pulseWidthSlider: {fileID: 0}
   speedRangeSlider: {fileID: 0}
+  particlePslider: {fileID: 0}
+  slitCountIncDec: {fileID: 0}
+  slitWidthSlider: {fileID: 0}
+  slitPitchSlider: {fileID: 0}
+  shaderPauseTimeNet: 0
+  shaderBaseTimeNet: 0
   shaderPlaying: 0
   particlePlayState: 1
+  crtUpdateRequired: 0
 --- !u!114 &2205653872012261555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,6 +116,7 @@ MonoBehaviour:
   interactText: Use
   interactTextGO: {fileID: 0}
   proximity: 2
+  OutlineRenderers: []
   SynchronizePosition: 0
   AllowCollisionOwnershipTransfer: 0
   Reliable: 0
@@ -173,6 +185,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -212,7 +227,7 @@ GameObject:
   - component: {fileID: 857659349458325788}
   - component: {fileID: 6802576719300033432}
   m_Layer: 0
-  m_Name: ParticleMesh
+  m_Name: WallParticleMesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -258,6 +273,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -290,7 +308,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5280913569055782977}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8748fc5c8cedd9b4c8d3992fedad7d75, type: 3}
   m_Name: 
@@ -306,13 +324,16 @@ MonoBehaviour:
     SerializationNodes: []
   _udonSharpBackingUdonBehaviour: {fileID: 6802576719300033432}
   meshDimensions: {x: 3.2, y: 1.6, z: 0.1}
-  isRectangular: 0
-  pointsAcross: {x: 321, y: 161, z: 1}
+  isRectangular: 1
+  pointsAcross: {x: 161, y: 81, z: 1}
   makeEvenCount: 0
   useTriangles: 1
-  material: {fileID: 2100000, guid: 8ee8ebb2734675446b8e834f01b08763, type: 2}
-  arrayRadius: {x: 0, y: 0, z: 0}
-  numDecals: 0
+  material: {fileID: 0}
+  mf: {fileID: 2264239867071225781}
+  mr: {fileID: 6258560510294531421}
+  arrayRadius: {x: 1.6, y: 0.8, z: 0.05}
+  arrayOrigin: {x: -1.6, y: -0.8, z: -0}
+  numDecals: 13041
 --- !u!114 &6802576719300033432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -320,7 +341,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5280913569055782977}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45115577ef41a5b4ca741ed302693907, type: 3}
   m_Name: 
@@ -329,6 +350,7 @@ MonoBehaviour:
   interactText: Use
   interactTextGO: {fileID: 0}
   proximity: 2
+  OutlineRenderers: []
   SynchronizePosition: 0
   AllowCollisionOwnershipTransfer: 0
   Reliable: 0
