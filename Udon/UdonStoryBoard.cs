@@ -1,11 +1,10 @@
-﻿
-using UdonSharp;
+﻿using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon;
 using UnityEngine.UI;
 
-
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
 public class UdonStoryBoard : UdonSharpBehaviour
 {
     public int pageCount;

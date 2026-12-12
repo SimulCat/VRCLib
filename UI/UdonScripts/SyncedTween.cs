@@ -69,12 +69,18 @@ public class SyncedTween : UdonSharpBehaviour
         }
     }
 
-    public void SetState(bool state)
-    {
-        SyncedState = state;
-        UpdateToggle();
-        animationTime = state ? 1 : 0;
-        isPlaying = true;
+    public bool State { 
+        get => syncedState;
+        set
+        {
+            if (debug)
+                Debug.Log($"{gameObject.name} State set to {value} from {syncedState}");
+            isPlaying |= value != prevState;
+            UpdateToggle();
+            SyncedState = value;
+            animationTime = value ? 1 : 0;
+            isPlaying = true;
+        }
     }
 
     void SendOutValues(float value)
