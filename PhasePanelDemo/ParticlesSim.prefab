@@ -92,6 +92,7 @@ MonoBehaviour:
   pulseWidthSlider: {fileID: 0}
   speedRangeSlider: {fileID: 0}
   particlePslider: {fileID: 0}
+  scaleSlider: {fileID: 0}
   slitCountIncDec: {fileID: 0}
   slitWidthSlider: {fileID: 0}
   slitPitchSlider: {fileID: 0}
